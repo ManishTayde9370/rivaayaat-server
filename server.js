@@ -72,7 +72,7 @@ app.use(securityMiddleware.errorHandler);
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: 'http://localhost:3000',
+    origin: process.env.CLIENT_ENDPOINT || 'http://localhost:3000',
     credentials: true
   }
 });
