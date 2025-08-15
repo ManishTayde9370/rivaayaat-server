@@ -72,7 +72,12 @@ app.use(securityMiddleware.errorHandler);
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "*",
+    origin: [
+      'http://localhost:3000',            // dev
+      'https://rivaayaat.netlify.app'     // production
+    ],
+    methods: ["GET", "POST"],
+    allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true
   }
 });
